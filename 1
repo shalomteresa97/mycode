@@ -1,0 +1,32 @@
+from shapely.geometry import LineString, Point, LinearRing, Polygon
+
+
+def create_point_geometry(x, y):
+    point = Point(x, y)
+    return point
+
+
+def create_line_geometry(x: list):
+    #assert (x, list), 'Input parameter must be a list'
+    assert len(x) >= 2, 'Should have at least 2 points'
+    
+    line = LineString(x)
+    return line
+
+
+points = [
+    create_point_geometry(45.2, 22.34),
+    create_point_geometry(100.22, -3.20),
+    create_point_geometry(145.22, -45.20)
+]
+
+line = create_line_geometry(points)
+
+coordinates = list(points)
+
+def create_polygon_geometry(coordinates):
+    polygons = Polygon(coordinates)
+    return polygons
+polygon1 = create_polygon_geometry(coordinates)
+
+polygon1
