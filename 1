@@ -1,4 +1,4 @@
-from shapely.geometry import LineString, Point, LinearRing, Polygon
+import shapely.geometry
 
 
 def create_point_geometry(x, y):
@@ -30,3 +30,31 @@ def create_polygon_geometry(coordinates):
 polygon1 = create_polygon_geometry(coordinates)
 
 polygon1
+
+
+def get_centroid(geom):
+    assert isinstance(geom, shapely.geometry.base.BaseGeometry),  'geom must be a shapely obect'
+    result = geom.centroid
+    return result
+
+centroid1 = get_centroid(polygon1)
+
+print(centroid1)
+
+def get_area(polygon):
+    assert isinstance(polygon, shapely.geometry.Polygon), 'must be a shapelt.polygon object'
+    area = polygon.area
+    return area
+
+area1 = get_area(polygon1)
+
+print(area1)
+
+def get_length(linestring):
+    assert isinstance(linestring, shapely.geometry.LineString), 'must be a shapelt.LineString object'
+    length = linestring.length
+    return length
+
+length1 = get_length(line)
+
+print(length1)
